@@ -187,6 +187,7 @@ identical client surface, same response shapes.
 
 ## Reference
 
-- Live + Historical API docs and playground: https://lab.flashalpha.com/swagger
+- Historical API docs: https://flashalpha.com/docs/historical-api
+- Historical API playground: https://flashalpha.com/docs/historical-playground
 - Pricing and tiers: https://flashalpha.com
 - GitHub: https://github.com/FlashAlpha-lab/flashalpha-historical-js

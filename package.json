@@ -59,7 +59,7 @@
     "type": "git",
     "url": "git+https://github.com/FlashAlpha-lab/flashalpha-historical-js.git"
   },
-  "homepage": "https://historical.flashalpha.com",
+  "homepage": "https://flashalpha.com/docs/historical-api",
   "bugs": {
     "url": "https://github.com/FlashAlpha-lab/flashalpha-historical-js/issues"
   },
