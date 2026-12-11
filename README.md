@@ -31,7 +31,7 @@ console.log(snap);
 
 `at` accepts:
 - `'2026-03-05T15:30:00'` — minute-level
-- `'2026-03-05'` — defaults to 16:00 ET
+- `'2026-03-05'` — date-only; resolves to the session close: 15:55 ET for exposure endpoints such as `gex`
 - `Date` — formatted using the local clock (the SDK assumes ET wall-clock)
 
 ### Sample response
@@ -48,7 +48,7 @@ const gex = await hx.gex('AAPL', { at: '2026-03-20T11:30:00', expiration: '2026-
 {
   "symbol": "AAPL",
   "underlying_price": 250.0,
-  "as_of": "2026-03-20T15:30:00Z",
+  "as_of": "2026-03-20T11:30:00",
   "gamma_flip": 246.5,
   "gamma_flip_status": "available",
   "net_gex": 412500000,

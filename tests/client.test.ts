@@ -208,7 +208,7 @@ describe('sellWindow', () => {
 });
 
 // ── expiry impact and strike dependency ──────────────────────────────────────
-// Fixtures are real production responses captured 2026-11-19 (lists trimmed).
+// Fixtures contain synthetic values for response-shape tests.
 
 function fixture(name: string): unknown {
   return JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', name), 'utf8'));
@@ -254,19 +254,19 @@ describe('expiryImpact', () => {
     const r = await hx.expiryImpact('SPY', { at: '2026-10-09T15:55:00' });
     expect(r.selected_expiry).toBe('2026-10-09');
     expect(r.available_expiries[1]).toBe('2026-10-12');
-    expect(r.current.contract_count).toBe(12078);
+    expect(r.current.contract_count).toBe(10000);
     expect(r.excluding_expiry.status).toBe('available');
-    expect(r.impact.removed_gross_share_pct).toBeCloseTo(27.355976302706107, 12);
-    expect(r.impact.largest_gross_reductions[0].strike).toBe(778);
-    expect(r.impact.strongest_remaining_concentrations[1].excluded_net_gex_usd).toBeCloseTo(-186739.42129722596, 6);
-    expect(r.strikes[2].strike).toBe(60);
-    expect(r.facts[0].supporting_values['gross_share_pct']).toBeCloseTo(27.355976302706107, 12);
+    expect(r.impact.removed_gross_share_pct).toBeCloseTo(24.0, 12);
+    expect(r.impact.largest_gross_reductions[0].strike).toBe(500);
+    expect(r.impact.strongest_remaining_concentrations[1].excluded_net_gex_usd).toBeCloseTo(-200000.0, 6);
+    expect(r.strikes[2].strike).toBe(260);
+    expect(r.facts[0].supporting_values['gross_share_pct']).toBeCloseTo(24.0, 12);
     expect(r.reasons[0].code).toBe('historical_model_reconstruction');
-    expect(r.reasons[1].contract_count).toBe(302);
+    expect(r.reasons[1].contract_count).toBe(300);
     expect(r.pricing_basis).toBe('historical_quote_repriced_dated_inputs');
     expect(r.endpoint_version).toBe('2026.09.30');
-    expect(r.data_as_of?.node).toBe('f3');
-    expect(r.archive_as_of?.node).toBe('f3');
+    expect(r.data_as_of?.node).toBe('replay-1');
+    expect(r.archive_as_of?.node).toBe('replay-1');
     expect(r.archive_as_of?.equity_options_feed).toBe('2026-10-09T19:55:00Z');
   });
 
@@ -318,17 +318,17 @@ describe('strikeDependency', () => {
     const r = await hx.strikeDependency('SPY', { at: '2026-10-09T15:55:00', strike: 670 });
     expect(r.strike).toBe(670);
     expect(r.contract_count).toBe(60);
-    expect(r.put_gex_usd).toBeCloseTo(-105726839.68087156, 6);
+    expect(r.put_gex_usd).toBeCloseTo(-90000000.0, 6);
     expect(r.by_expiry[0].expiry).toBe('2026-10-13');
     expect(r.by_expiry[0].valuation_cutoff_at).toBe('2026-10-13T20:00:00Z');
     expect(r.by_expiry[0].settlement_at).toBeNull();
     expect(r.by_expiry[2].calendar_days_to_expiry).toBe(6);
-    expect(r.by_expiry[2].share_of_strike_gross_pct).toBeCloseTo(0.4462196855682832, 12);
+    expect(r.by_expiry[2].share_of_strike_gross_pct).toBeCloseTo(0.5, 12);
     expect(r.dominant_expiry).toBe('2026-12-18');
-    expect(r.dominant_expiry_share_pct).toBeCloseTo(29.844720445178503, 12);
+    expect(r.dominant_expiry_share_pct).toBeCloseTo(30.0, 12);
     expect(r.endpoint_version).toBe('2026.09.30');
     expect(r.data_as_of?.equity_feed).toBeNull();
-    expect(r.archive_as_of?.node).toBe('f3');
+    expect(r.archive_as_of?.node).toBe('replay-1');
     expect(r.archive_as_of?.oi_feed).toBe('2026-10-08T20:00:00Z');
   });
 
