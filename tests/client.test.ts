@@ -164,7 +164,7 @@ describe('sellWindow', () => {
         JSON.stringify({
           symbol: 'SPY',
           session: '2026-10-16',
-          spot: 772.255,
+          spot: 500.0,
           quoted_at: '2026-10-16T13:35:00Z',
           legs_indicative: false,
           windows: [
@@ -176,8 +176,8 @@ describe('sellWindow', () => {
                 {
                   structure: 'short_put',
                   exit: 'expiry',
-                  legs: [{ side: 'sell', quantity: 1, type: 'put', strike: 769, delta: -0.19, bid: 0.39, ask: 0.4 }],
-                  mid_credit: 0.395,
+                  legs: [{ side: 'sell', quantity: 1, type: 'put', strike: 490, delta: -0.2, bid: 1.0, ask: 1.2 }],
+                  mid_credit: 1.1,
                 },
               ],
             },
@@ -194,7 +194,7 @@ describe('sellWindow', () => {
     const answer = await hx.sellWindow('SPY', { at: '2026-10-16T09:35:00' });
     expect(calls[0]).toContain(`${BASE_URL}/v1/strategies/sell-window/SPY`);
     expect(calls[0]).toContain('at=2026-10-16T09%3A35%3A00');
-    expect(answer.windows?.[0].candidates?.[0].mid_credit).toBe(0.395);
+    expect(answer.windows?.[0].candidates?.[0].mid_credit).toBe(1.1);
   });
 
   it('maps 400 invalid_at to InvalidAtError', async () => {
