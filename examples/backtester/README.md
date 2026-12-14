@@ -4,7 +4,7 @@ A single-file backtester for the FlashAlpha Historical API. It replays the API d
 from FlashAlpha signals, fills trades on historical bid/ask quotes, and writes `trades.csv` and `equity.csv`.
 It is a port of `flashalpha_backtest.py` and produces the same files, row for row.
 
-Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api).
+Guide: [How to Backtest Options Strategies in Python](https://flashalpha.com/articles/how-to-backtest-options-strategies-python-flashalpha-historical-api?utm_source=github&utm_medium=readme&utm_campaign=repo-flashalpha-historical-js&utm_content=backtester).
 The reference version is the [Python backtester](https://github.com/FlashAlpha-lab/flashalpha-historical-python/tree/main/examples/backtester).
 
 ## Requirements
