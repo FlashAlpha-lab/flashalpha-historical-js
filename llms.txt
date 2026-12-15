@@ -1,7 +1,7 @@
 # flashalpha-historical (JavaScript / TypeScript SDK)
 
 > Official Node.js SDK for the FlashAlpha Historical API —
-> point-in-time replay of every live analytics endpoint back to
+> point-in-time replay of the live analytics endpoints back to
 > **2017-01-03**, in the same response shape as the live API. Includes
 > a built-in backtester with NYSE holiday calendar (2018-2026) and
 > async iterators over date / minute ranges. Node 18+, zero deps.
