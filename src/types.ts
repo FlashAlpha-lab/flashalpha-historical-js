@@ -2114,7 +2114,7 @@ export interface GammaExpiryRow extends GammaTotals {
 
 /**
  * Gamma concentration with one expiry excluded (SPY, QQQ). Response of
- * `GET /v1/exposure/expiry-impact/{symbol}?at=...`. Alpha+.
+ * `GET /v1/exposure/expiry-impact/{symbol}?at=...`. Growth+ (Growth: the last 12 months; Alpha: the full archive).
  */
 export interface ExpiryImpactResponse {
   symbol: string;
@@ -2174,7 +2174,7 @@ export interface ExpiryImpactResponse {
 
 /**
  * One exact strike's gamma attributed to its expiries (SPY, QQQ). Response of
- * `GET /v1/exposure/strike-dependency/{symbol}?at=...`. Alpha+.
+ * `GET /v1/exposure/strike-dependency/{symbol}?at=...`. Growth+ (Growth: the last 12 months; Alpha: the full archive).
  *
  * The metadata fields (`snapshot_id`, `pricing_basis`, `data_status`, `reasons`,
  * timestamps, units) match {@link ExpiryImpactResponse}.

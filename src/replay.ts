@@ -142,7 +142,7 @@ export interface IterMinutesOptions extends IterDaysOptions {
 /**
  * Yield ET wall-clock minute timestamps inside RTH for every trading day
  * in `[start, end]`. Default cadence is 1 minute (390 stamps/day) — coarsen
- * with `stepMinutes` to avoid burning quota.
+ * with `stepMinutes` for faster development runs.
  */
 export function* iterMinutes(
   start: string | Date,
