@@ -264,7 +264,7 @@ for await (const { at, response } of replay(
 }
 ```
 
-> **Quota:** historical calls do not count toward your daily plan quota. Up to
+> **Quota:** historical calls count against your daily plan quota (shared with the live API). Up to
 > 4 run at once per account; more return HTTP 429 `concurrency_limit`. A
 > 1-minute replay = 390 calls per analytic per day. Use `stepMinutes`
 > for development loops.

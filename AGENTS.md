@@ -155,7 +155,7 @@ const results = await bt.run(
 
 ## Quota
 
-Historical calls do not count toward the daily plan quota. Up to 4 run at
+Historical calls count against the daily plan quota (shared with the live API). Up to 4 run at
 once per account; more return HTTP 429 `concurrency_limit`. A 1-minute replay
 = 390 calls per analytic per day. Use `stepMinutes` (e.g.
 `iterMinutes(start, end, {stepMinutes: 15})`) in development to keep runs short.
