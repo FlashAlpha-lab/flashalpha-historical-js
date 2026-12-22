@@ -395,8 +395,9 @@ export class FlashAlphaHistorical {
    *
    * Replays the same calculation at `at` on historical.flashalpha.com. A date-only `at`
    * uses 15:55 ET. Results are model reconstructions from archived quotes; original
-   * publication and OI revision times are unverified. Requires Alpha or higher. Other
-   * symbols return 422 `unsupported_symbol`.
+   * publication and OI revision times are unverified. Requires Growth or higher
+   * (Growth: the last 12 months; Alpha: the full archive). Other symbols return 422
+   * `unsupported_symbol`.
    */
   async expiryImpact(symbol: string, options: ExpiryImpactOptions): Promise<ExpiryImpactResponse> {
     const params: Record<string, string | number | undefined> = {
@@ -415,8 +416,9 @@ export class FlashAlphaHistorical {
    *
    * Replays the same calculation at `at` on historical.flashalpha.com. A date-only `at`
    * uses 15:55 ET. Results are model reconstructions from archived quotes; original
-   * publication and OI revision times are unverified. Requires Alpha or higher. Other
-   * symbols return 422 `unsupported_symbol`.
+   * publication and OI revision times are unverified. Requires Growth or higher
+   * (Growth: the last 12 months; Alpha: the full archive). Other symbols return 422
+   * `unsupported_symbol`.
    */
   async strikeDependency(
     symbol: string,
@@ -482,7 +484,8 @@ export class FlashAlphaHistorical {
    * backtests entered at 09:35 ET, so `at: '<session>T09:35:00'` returns the backtest's
    * entry strikes. The session switches at the close: a date-only `at` reads 16:00 ET
    * and returns the answer for the next session. SPY, QQQ and IWM; any other symbol
-   * returns every window as `unavailable`. Requires Alpha+.
+   * returns every window as `unavailable`. Requires Growth+ (Growth: the last 12
+   * months; Alpha: any session since 2018).
    *
    * Docs: https://flashalpha.com/docs/historical-sell-window
    */
